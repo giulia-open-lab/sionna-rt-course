@@ -24,6 +24,7 @@ Teaching material for an MSc course in Radio Propagation: an instructor demo not
   suggested commit messages.
 - Commit messages (including suggested ones) must never mention Claude, Claude Code or AI, not
   even the file name `CLAUDE.md`: call it "project guidelines".
+- Commit messages: one short line of a few words, no body.
 
 ## Sionna
 

@@ -93,8 +93,9 @@ below).
 
 ## Troubleshooting
 
-- **"sionna-rt is not installed"** (outside Colab): activate the environment and run
-  `pip install -r requirements.txt`.
+- **"sionna-rt is not installed in the kernel of this notebook"** (outside Colab): the notebook runs on a
+  Python without sionna-rt. Select the kernel **Python (sionna-rt-course)**, or activate the environment
+  and run `pip install -r requirements.txt`.
 - **The Colab session restarts after the setup cell:** expected on the first run; run the setup
   cell again.
 - **No GPU:** nothing to do; the CPU variant is selected automatically. To force the CPU on a

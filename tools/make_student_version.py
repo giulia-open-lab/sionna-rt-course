@@ -5,10 +5,12 @@ Usage, from the root of the public repository:
 
     python tools/make_student_version.py [SOURCE] [TARGET]
 
-SOURCE defaults to instructor/02_lab_solutions.ipynb (private repository, cloned in
-instructor/) and TARGET to notebooks/02_lab_student.ipynb. For Lab 3:
+SOURCE defaults to instructor/02_lab_1h_solutions.ipynb (private repository, cloned in
+instructor/) and TARGET to notebooks/lab2-session/02_lab_1h_student.ipynb. For Lab 3:
 
-    python tools/make_student_version.py instructor/03_lab_cities_solutions.ipynb notebooks/03_lab_cities_student.ipynb
+    python tools/make_student_version.py instructor/03_lab_cities_2h_solutions.ipynb notebooks/lab3-session/03_lab_cities_2h_student.ipynb
+
+The other versions go to notebooks/others/ (02_lab_student.ipynb, 03_lab_cities_student.ipynb).
 
 Markers used in the solutions notebook (compatible with nbgrader, which only looks for
 "BEGIN SOLUTION" and "END SOLUTION" in a line):
@@ -33,12 +35,12 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = REPO / "instructor" / "02_lab_solutions.ipynb"
-DEFAULT_TARGET = REPO / "notebooks" / "02_lab_student.ipynb"
+DEFAULT_SOURCE = REPO / "instructor" / "02_lab_1h_solutions.ipynb"
+DEFAULT_TARGET = REPO / "notebooks" / "lab2-session" / "02_lab_1h_student.ipynb"
 
 COLAB_BADGE = ("[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]"
                "(https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/"
-               "blob/main/notebooks/{name})")   # {name}: the file name of the student notebook
+               "blob/main/{path})")   # {path}: the student notebook, relative to the repository
 
 # Marker definitions
 CODE_BEGIN = re.compile(r"^(?P<indent>[ \t]*)### BEGIN SOLUTION \[(?P<label>Ex \d+(?:\.\d+)?)\] "
@@ -110,9 +112,19 @@ def to_lines(text):
     return text.splitlines(keepends=True)
 
 
-def make_student_notebook(nb, name=DEFAULT_TARGET.name):
+def badge_path(target):
+    # The path of the student notebook in the repository; for a target outside it (e.g. a copy to
+    # compare), the path of the published notebook with the same name
+    try:
+        return target.resolve().relative_to(REPO).as_posix()
+    except ValueError:
+        found = sorted((REPO / "notebooks").rglob(target.name))
+        return found[0].relative_to(REPO).as_posix() if found else f"notebooks/{target.name}"
+
+
+def make_student_notebook(nb, path=badge_path(DEFAULT_TARGET)):
     cells, gaps, answers, removed = [], [], 0, 0
-    badge = COLAB_BADGE.format(name=name)
+    badge = COLAB_BADGE.format(path=path)
     for index, cell in enumerate(nb["cells"]):
         source, where = cell_source(cell), f"cell {index}"
         new = {"cell_type": cell["cell_type"],
@@ -161,7 +173,7 @@ def main():
     if not args.source.exists():
         sys.exit(f"Source notebook not found: {args.source} (is the instructor repository cloned in instructor/?)")
     nb = json.loads(args.source.read_text(encoding="utf-8"))
-    student, gaps, answers, removed = make_student_notebook(nb, args.target.name)
+    student, gaps, answers, removed = make_student_notebook(nb, badge_path(args.target))
     args.target.parent.mkdir(parents=True, exist_ok=True)
     args.target.write_text(json.dumps(student, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {args.target}: {len(student['cells'])} cells, {len(gaps)} code gaps "

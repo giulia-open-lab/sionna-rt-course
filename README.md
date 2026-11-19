@@ -13,14 +13,18 @@ they complete the key code cells with the help of a reference notebook, compare 
 
 ## Contents
 
+Each folder of `notebooks/` is self-contained: `lab2-session` and `lab3-session` hold the notebooks of
+the two lab sessions with the helper files they import; `others` holds the lecture demo and the longer
+versions of the two labs.
+
 | Notebook | Description | Open |
 |---|---|---|
-| [`notebooks/01_instructor_demo.ipynb`](notebooks/01_instructor_demo.ipynb) | Lecture demo (about 60 min, run live by the instructor; saved with outputs) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/01_instructor_demo.ipynb) |
-| [`notebooks/02_lab_student.ipynb`](notebooks/02_lab_student.ipynb) | Lab 2: hands-on exploration lab (2 hours, alone or in pairs, after the lecture) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/02_lab_student.ipynb) |
-| [`notebooks/02_lab_1h_student.ipynb`](notebooks/02_lab_1h_student.ipynb) | Lab 2, 1-hour version: free space, the two-ray model, a street canyon and the distortion of a pulse (1 hour, alone or in pairs) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/02_lab_1h_student.ipynb) |
-| [`notebooks/03_lab_cities_student.ipynb`](notebooks/03_lab_cities_student.ipynb) | Lab 3: characterizing two cities, Paris and Munich (2 hours, in groups of two; presentation in the next session) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/03_lab_cities_student.ipynb) |
-| [`notebooks/03_lab_cities_2h_student.ipynb`](notebooks/03_lab_cities_2h_student.ipynb) | Lab 3, 2-hour version: the two cities with a shorter robustness exercise (2 hours, in groups of two; presentation in the next session) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/03_lab_cities_2h_student.ipynb) |
-| [`notebooks/03_reference.ipynb`](notebooks/03_reference.ipynb) | Reference for Lab 3: examples of the Python, NumPy and Sionna RT syntax the lab needs, from simple to advanced (saved with outputs) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/03_reference.ipynb) |
+| [`notebooks/lab2-session/02_lab_1h_student.ipynb`](notebooks/lab2-session/02_lab_1h_student.ipynb) | Lab 2: free space, the two-ray model, a street canyon and the distortion of a pulse (1 hour, alone or in pairs, after the lecture) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/lab2-session/02_lab_1h_student.ipynb) |
+| [`notebooks/lab3-session/03_lab_cities_2h_student.ipynb`](notebooks/lab3-session/03_lab_cities_2h_student.ipynb) | Lab 3: characterizing two cities, Paris and Munich (2 hours, in groups of two; presentation in the next session) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/lab3-session/03_lab_cities_2h_student.ipynb) |
+| [`notebooks/lab3-session/03_reference.ipynb`](notebooks/lab3-session/03_reference.ipynb) | Reference for Lab 3: examples of the Python, NumPy and Sionna RT syntax the lab needs, from simple to advanced (saved with outputs) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/lab3-session/03_reference.ipynb) |
+| [`notebooks/others/01_instructor_demo.ipynb`](notebooks/others/01_instructor_demo.ipynb) | Lecture demo (about 60 min, run live by the instructor; saved with outputs) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/others/01_instructor_demo.ipynb) |
+| [`notebooks/others/02_lab_student.ipynb`](notebooks/others/02_lab_student.ipynb) | Lab 2, 2-hour version: also radio maps, frequency and materials | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/others/02_lab_student.ipynb) |
+| [`notebooks/others/03_lab_cities_student.ipynb`](notebooks/others/03_lab_cities_student.ipynb) | Lab 3, longer version: a fuller robustness exercise | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/giulia-open-lab/sionna-rt-course/blob/main/notebooks/others/03_lab_cities_student.ipynb) |
 
 The notebooks use `sionna-rt` 2.2.0 (with Mitsuba 3.9.1 and Dr.Jit 1.5.0). They run on a GPU or,
 more slowly, on a CPU. They use only the scenes that ship with Sionna RT or that are built in the
@@ -57,8 +61,8 @@ python -m ipykernel install --user --name sionna-rt-course --display-name "Pytho
 Then open the notebook in Jupyter (or VS Code) and select the kernel **Python
 (sionna-rt-course)**. If Jupyter is not installed on the computer, also run
 `pip install jupyterlab` in the environment and start it with `jupyter lab`. The lab notebooks
-import the helper files of the `notebooks` folder (`lab_helpers.py`, and `lab3_helpers.py` for
-Lab 3): keep them in the same folder.
+import the helper files of their folder (`lab_helpers.py`, and `lab3_helpers.py` for Lab 3): keep
+them in the same folder as the notebook.
 
 ### Note for the lab administrators: LLVM for the CPU
 
@@ -137,15 +141,18 @@ These steps could not be run automatically and should be done once on Colab befo
 
 ```
 README.md, LICENSE, requirements.txt
-notebooks/01_instructor_demo.ipynb   lecture demo, with outputs
-notebooks/02_lab_student.ipynb       Lab 2, student version (no outputs), generated by the script
-notebooks/02_lab_1h_student.ipynb    Lab 2, 1-hour version (Exercises 0-4), generated by the script
-notebooks/lab_helpers.py             helpers of Lab 2 (scenes, receivers, logs), also used by Lab 3
-notebooks/03_lab_cities_student.ipynb  Lab 3, student version (no outputs), generated by the script
-notebooks/03_lab_cities_2h_student.ipynb  Lab 3, 2-hour version, generated by the script
-notebooks/03_reference.ipynb         reference for Lab 3: Python, NumPy and Sionna RT examples, with outputs
-notebooks/lab3_helpers.py            helpers of Lab 3 (cities, receivers, small cells, 3GPP UMi, plots, CIR, results)
-tools/make_student_version.py        generates a student version from a solutions notebook
+notebooks/lab2-session/02_lab_1h_student.ipynb      Lab 2, student version (no outputs), generated by the script
+notebooks/lab2-session/lab_helpers.py               helpers of Lab 2 (scenes, receivers, logs), also used by Lab 3
+notebooks/lab3-session/03_lab_cities_2h_student.ipynb  Lab 3, student version (no outputs), generated by the script
+notebooks/lab3-session/03_reference.ipynb           reference for Lab 3: Python, NumPy and Sionna RT examples, with outputs
+notebooks/lab3-session/lab3_helpers.py              helpers of Lab 3 (cities, receivers, small cells, 3GPP UMi, plots, CIR, results)
+notebooks/lab3-session/lab_helpers.py               copy of the helpers of Lab 2
+notebooks/others/01_instructor_demo.ipynb           lecture demo, with outputs
+notebooks/others/02_lab_student.ipynb               Lab 2, 2-hour version, generated by the script
+notebooks/others/03_lab_cities_student.ipynb        Lab 3, longer version, generated by the script
+notebooks/others/03_reference.ipynb, lab_helpers.py, lab3_helpers.py   copies, for the two longer versions
+tools/make_student_version.py                       generates a student version from a solutions notebook
+tools/sync_shared_files.py                          keeps the copies of the shared files identical
 ```
 
 The student notebooks are generated by `tools/make_student_version.py` from solutions notebooks

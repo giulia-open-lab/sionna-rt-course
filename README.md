@@ -58,11 +58,23 @@ pip install -r requirements.txt
 python -m ipykernel install --user --name sionna-rt-course --display-name "Python (sionna-rt-course)"
 ```
 
+On Windows, in the *Anaconda Prompt* (or with `py -3.12 -m venv` instead of conda):
+
+```bat
+git clone https://github.com/giulia-open-lab/sionna-rt-course.git
+cd sionna-rt-course
+conda create -n sionna-rt-course python=3.12 -y
+conda activate sionna-rt-course
+pip install -r requirements.txt
+python -m ipykernel install --user --name sionna-rt-course --display-name "Python (sionna-rt-course)"
+```
+
 Then open the notebook in Jupyter (or VS Code) and select the kernel **Python
 (sionna-rt-course)**. If Jupyter is not installed on the computer, also run
 `pip install jupyterlab` in the environment and start it with `jupyter lab`. The lab notebooks
 import the helper files of their folder (`lab_helpers.py`, and `lab3_helpers.py` for Lab 3): keep
-them in the same folder as the notebook.
+them in the same folder as the notebook. If the selected kernel has no sionna-rt, the setup cell installs
+it by itself with pip in the environment of the kernel (a few minutes, only the first time).
 
 ### Note for the lab administrators: LLVM for the CPU
 
@@ -72,6 +84,9 @@ LLVM shared library (`libLLVM`). It cannot be installed with pip:
 - **Ubuntu/Debian:** `sudo apt install libllvm18` (or another `libllvmNN` package available in the
   distribution). Dr.Jit finds `/usr/lib/x86_64-linux-gnu/libLLVM*.so.*` automatically. The
   material was tested with LLVM 20.1, the version installed on Colab.
+- **Windows:** install LLVM with the official installer (`LLVM-<version>-win64.exe`, from
+  https://github.com/llvm/llvm-project/releases): the setup cell finds
+  `C:\Program Files\LLVM\bin\LLVM-C.dll` by itself.
 - **Elsewhere:** set the environment variable `DRJIT_LIBLLVM_PATH` to the full path of the LLVM
   shared library.
 
@@ -97,9 +112,12 @@ below).
 
 ## Troubleshooting
 
-- **"sionna-rt is not installed in the kernel of this notebook"** (outside Colab): the notebook runs on a
-  Python without sionna-rt. Select the kernel **Python (sionna-rt-course)**, or activate the environment
-  and run `pip install -r requirements.txt`.
+- **"pip could not install sionna-rt in this kernel"** (outside Colab): the setup cell installs
+  sionna-rt by itself in the Python of the kernel, and pip failed (its message is shown), e.g. on a
+  system Python that does not allow it. Select the kernel **Python (sionna-rt-course)**, or activate
+  the environment and run `pip install -r requirements.txt`.
+- **"sionna-rt is now installed: restart the kernel"**: NumPy or matplotlib had been imported before
+  the installation. Restart the kernel and run the setup cell again.
 - **The Colab session restarts after the setup cell:** expected on the first run; run the setup
   cell again.
 - **No GPU:** nothing to do; the CPU variant is selected automatically. To force the CPU on a
